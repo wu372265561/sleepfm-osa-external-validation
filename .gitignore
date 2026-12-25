@@ -1,0 +1,30 @@
+# Raw third-party data and model weights must never be committed
+data_raw/
+hdf5/
+embeddings/
+raw_spo2/
+features/
+*.hdf5
+*.h5
+*.edf
+*.rec
+*.rml
+*.xlsx
+*.pt
+*.pth
+*.ckpt
+
+# Row-level/intermediate analysis outputs (only aggregate results are public here)
+external/
+data/
+*.npz
+*.part
+*.tmp
+
+# Local environment
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

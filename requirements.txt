@@ -1,0 +1,15 @@
+# Versions used for the reported analysis (Python 3.10.20, Windows)
+# CUDA wheel selection depends on the local driver. CPU works for the linear-probe pipeline.
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2
+pyedflib==0.1.42
+h5py==3.16.0
+torch==2.11.0
+torchvision==0.26.0
+matplotlib==3.10.9
+xlrd==2.0.2
+openpyxl>=3.1
+loguru==0.8.0
+tqdm==4.70.2
