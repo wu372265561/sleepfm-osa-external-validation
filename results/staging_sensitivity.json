@@ -1,0 +1,30 @@
+{
+  "n": 286,
+  "stage_anomaly_counts": {
+    "n3_zero": 162,
+    "rem_zero": 101,
+    "both_zero": 57
+  },
+  "medians": {
+    "n2_frac_tst": 0.8385125136717493,
+    "n3_frac_tst": 0.0,
+    "rem_frac_tst": 0.02839150062727815,
+    "tst_h": 4.145833333333334,
+    "recording_h": 4.518888888888889
+  },
+  "pearson_ahi_vs": {
+    "tst_h": -0.31748067380265044,
+    "n2_frac_tst": 0.27515032084890584,
+    "n3_frac_tst": -0.29261389362090134,
+    "rem_frac_tst": -0.042731271695309936
+  },
+  "alternative_denominator": {
+    "description": "AHI_alt = number of AHI events / recording hours (includes wake/non-sleep); NOT a clinical reference, used only to test denominator sensitivity.",
+    "median_orig": 58.777999004479845,
+    "median_alt": 53.763657241283866,
+    "severe30_orig": 244,
+    "severe30_alt": 234,
+    "spearman_orig_vs_alt": 0.9848719938433911,
+    "mae_orig_vs_alt": 4.492185380590343
+  }
+}

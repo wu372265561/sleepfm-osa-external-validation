@@ -81,3 +81,9 @@ The repo's public `results/` contains only aggregate summary files from the repo
 - Scripts retain the analysis code as executed, including code style and some environment-specific details; they are not a packaged clinical software product.
 - Some primary PSG-Audio IDs and derived outputs are local and not in this repo; primary summary results are included for transparency but cannot be recomputed without downloading the full original PSG-Audio release and SleepFM checkpoint.
 - Only aggregate public results are stored here; full per-patient predictions/bootstrap draws are available from authors subject to source-data licences.
+
+
+## Post-review sensitivity analyses
+
+- `scripts/16_isleeps_label_sensitivity.py`: uses locked iSLEEPS predictions and official/various Flow-Events-derived labels; no refit. Writes `external/isleeps_2026/results_official100/external_isleeps_label_sensitivity_*`.
+- `scripts/17_primary_staging_sensitivity.py`: uses primary out-of-fold predictions and labels to describe staging anomalies, stage-defined subgroups and an events/recording-hour alternative denominator; no refit. Writes `results/staging_sensitivity_summary.csv` and `.json`.

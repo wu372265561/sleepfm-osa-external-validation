@@ -30,6 +30,12 @@ Locked external validation (heads fit once on PSG-Audio and applied unchanged):
 
 Detailed aggregate metrics are in [`results/external_validation_summary.csv`](results/external_validation_summary.csv), primary summaries are in [`results/metrics_summary.csv`](results/metrics_summary.csv), and figures are in [`figures/`](figures/).
 
+### Post-review sensitivity analyses (v1.5 manuscript)
+
+- **iSLEEPS reference labels:** official `AHI_1_B` vs Flow-Events-derived sleep-onset/TST AHI across 100 rows: Spearman 0.691, MAE 6.99/h, severe-30 discordance 14/100. Under the same locked predictions (n=99), SleepFM ρ was 0.267 and auto-ODI3 ρ 0.795 using the derived label (official-label values 0.330 and 0.488); paired difference in ρ −0.527 (95% CI −0.741 to −0.322). SleepFM still had lower MAE (16.01 vs 24.39/h). The official label remains primary, but the comparative conclusion depends on label definition.
+- **PSG-Audio staging:** N3 was zero in 162/286 and REM zero in 101/286; median N2 was 83.9% of TST. With the same locked out-of-fold predictions, SleepFM ρ was 0.766 overall, 0.752 in N3=0, and 0.636 in REM=0 (0.824 in REM>0); an events/recording-hour denominator shifted median AHI 58.78→53.76/h but left rank correlations similar. **These data-level analyses do not replace independent clinical re-scoring; primary staging adjudication remains unresolved.**
+- Details, tables and interpretation: [`docs/POST_REVIEW_SENSITIVITY.md`](docs/POST_REVIEW_SENSITIVITY.md); scripts 16–17; aggregate results in `results/staging_sensitivity*` and `results/external_isleeps_label_sensitivity*`.
+
 ## Repository layout
 
 ```text
@@ -156,6 +162,7 @@ Only the five Resp_events manual-scoring recordings are used (not all 20 databas
 |---|---|
 | `01`–`09` | Primary PSG-Audio inventory/labels, HDF5 conversion, SleepFM embeddings, features, ridge/logistic modelling, raw SpO₂ and automatic ODI3, metrics/figures |
 | `11`–`12`, `14`–`15` | Official iSLEEPS 100 labels, HDF5/embedding extraction, locked external validation |
+| `16`–`17` | Post-review sensitivity analyses: iSLEEPS official-vs-derived-label re-evaluation (same locked predictions); PSG-Audio staging/TST-denominator audit |
 | `20`–`23` | UCDDB labels/ODI3, HDF5, embeddings, locked external validation |
 | `30`–`33` | DREAMS Apnea annotation parsing/labels/ODI3, manual EDF reader-based HDF5, embeddings, exploratory validation |
 | `40`–`43` | PSG-IPA per-scorer AHI, raw-PSG conversion, embeddings, descriptive scorer-robustness analysis |
