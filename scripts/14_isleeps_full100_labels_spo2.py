@@ -5,8 +5,9 @@
 After the Figshare v2 mirror was obtained (record 29253068), the official
 subject_description.xlsx was available.  Its rows are ordered:
   rows 1-10  SN1..SN10,
-  rows 11-20 AN1..AN10 (the file names in the release are SN11..SN20),
-  rows 21-100 SN21..SN100.
+  rows 11-20 AN1..AN10 (CONFIRMED to correspond in order to release files
+  SN11..SN20; internal EDF PatientCode values SN1..SN10 match the numeric
+  suffixes of the AN names), rows 21-100 SN21..SN100.
 We map by row order to SN001..SN100 (i.e. SN1..SN100) and use the official
 AHI_1_B column as the primary iSLEEPS AHI label.  The earlier derived-AHI
 analysis is retained separately for audit only.

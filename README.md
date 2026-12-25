@@ -172,7 +172,7 @@ Only the five Resp_events manual-scoring recordings are used (not all 20 databas
 
 - This is a retrospective secondary analysis of de-identified public data; no new patient consent was obtained.
 - External models were locked before external evaluation. The external cohorts have now been inspected; future model tuning using them would be exploratory and would require a fresh untouched cohort for independent validation.
-- DREAMS Apnea is exploratory (n=12). UCDDB is small (n=25). The iSLEEPS metadata rows AN1–AN10 were mapped in order to files SN11–SN20; this mapping should be confirmed by the data custodians.
+- DREAMS Apnea is exploratory (n=12). UCDDB is small (n=25). The iSLEEPS metadata rows AN1–AN10 are confirmed to correspond in order to files SN11–SN20 (confirmed 2026-12-26; corroborated by EDF internal PatientCode SN1–SN10 for files SN11–SN20). See [`docs/ISLEEPS_METADATA_MAPPING_CONFIRMATION.md`](docs/ISLEEPS_METADATA_MAPPING_CONFIRMATION.md).
 - Scripts preserve the analysis as actually run. Some primary workflow steps expect local raw-data naming conventions from the original PSG-Audio release; see docs for required layout. The repository is not a clinical device or deployment package.
 
 ## Citation
