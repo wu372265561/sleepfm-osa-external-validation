@@ -19,8 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-This licence applies only to original code and aggregate results in this
-repository. It does not apply to third-party datasets, SleepFM source code or
-model weights, which remain governed by their respective licences. Raw data,
-model weights and patient-level derived files are not distributed here.

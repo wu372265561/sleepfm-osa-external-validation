@@ -164,6 +164,7 @@ Only the five Resp_events manual-scoring recordings are used (not all 20 databas
 ## Data and code availability
 
 - Code and aggregate outputs in this repository: MIT licence (see [`LICENSE`](LICENSE)). This licence does not grant rights to third-party datasets, SleepFM weights or source code; those retain their own terms.
+- Scope of that licence and third-party exclusions are summarised in [`NOTICE.md`](NOTICE.md).
 - Raw datasets: obtain from their original repositories under their own terms. Do not redistribute raw PSG signals or any dataset whose licence restricts derivatives (notably DREAMS Apnea, CC BY-NC-ND 3.0).
 - Row-level predictions, bootstrap draws and full embeddings remain in the authors' working archive and are available from the corresponding author subject to source-data licences. Public aggregate results include metrics, calibration summaries, bootstrap confidence intervals and figures in `results/`/`figures/`.
 
