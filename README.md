@@ -4,7 +4,7 @@ Public analysis code and aggregate results for the study:
 
 > **Frozen SleepFM token-mean linear probes generalise inconsistently for continuous apnoea–hypopnoea index estimation: a multi-cohort validation against automatic ODI3**
 
-This local working tree is the v1.2.0 release candidate accompanying manuscript v1.6. The public remote currently remains v1.1.0 until these local commits are pushed; v1.1.0 used the legacy iSLEEPS summary label described below. It contains portable analysis scripts for the PSG-Audio development cohort and external evaluation in iSLEEPS, UCDDB, DREAMS Apnea and PSG-IPA. **No raw participant PSG data, model weights, or patient-level derived tables are redistributed in this repository.**
+This repository accompanies manuscript v1.6 (release v1.2.0). Earlier release v1.1.0 remains available in the tag history but used the legacy iSLEEPS summary label described below. It contains portable analysis scripts for the PSG-Audio development cohort and external evaluation in iSLEEPS, UCDDB, DREAMS Apnea and PSG-IPA. **No raw participant PSG data, model weights, or patient-level derived tables are redistributed in this repository.**
 
 ## Main results at a glance
 
