@@ -11,15 +11,15 @@ This repository does **not** redistribute raw PSG signals or patient-level deriv
 - Primary AHI derived from clinical `UserStaging` hypnogram and Respiratory events; severe OSA = AHI≥30.
 - No age/BMI was available in the RML annotation used for the primary model.
 
-## iSLEEPS (external cohort; official AHI, n=99 evaluable)
+## iSLEEPS (external cohort; raw-annotation-adjudicated primary AHI, n=99 evaluable)
 
 - Public Zenodo v1 record: https://doi.org/10.5281/zenodo.14873844 (first 40 subjects).
 - Complete 100-subject release was obtained from the public Figshare v2 mirror: https://doi.org/10.6084/m9.figshare.29253068.v2.
   - Figshare v2 contained 97 EDFs, 100 subject XLSX and `subject_description.xlsx`.
   - EDFs SN2, SN13 and SN17 were absent from Figshare and were taken from Zenodo v1 record 14873844.
   - All 198 real Figshare files and the three Zenodo EDFs matched published MD5 checks in the authors' download audit. `.DS_Store`/`~$SN*.xlsx` lock files were ignored.
-- Official metadata: `subject_description.xlsx`; AHI column `AHI_1_B`. Post-hoc audit: official AHI vs Flow-Events-derived sleep-onset/TST AHI across100 had Spearman0.691, MAE6.99/h and severe-classification discordance14/100. This is a value-level annotation discrepancy and is separate from the confirmed identifier crosswalk; official AHI remains the primary label and derived labels are sensitivity only. See docs/POST_REVIEW_SENSITIVITY.md. Rows ordered SN1–SN10, AN1–AN10, SN21–SN100; AN1–AN10 are confirmed to correspond in order to file names SN11–SN20 (confirmed 2026-12-26). Independent header check: EDF internal PatientCode values of files SN11–SN20 are SN1–SN10, matching the numeric suffixes of AN1–AN10. See [`ISLEEPS_METADATA_MAPPING_CONFIRMATION.md`](ISLEEPS_METADATA_MAPPING_CONFIRMATION.md).
-- SN01 had an all-zero SpO₂ channel and was excluded, leaving n=99. Official AHI range 0–81.6; 37/99 severe.
+- Pristine metadata: original Figshare `subject_description.xlsx` (MD5 `e336d886014f5e0173dea0228d932f78`); summary column `AHI_1_B` is retained only as legacy sensitivity. Source-data audit found it arithmetically incompatible with released raw annotations in21/100 workbooks (raw vs summary Spearman0.690, MAE7.00/h, severe discordance14/100). Primary reference is `flow_ahi_primary`: six apnea/hypopnea event types during N1/N2/N3/REM divided by same-workbook Sleep-profile TST. This is source-data adjudication, not new clinical scoring. See docs/V1.6_REFERENCE_ADJUDICATION_AND_CALIBRATION.md and scripts18–19. Rows ordered SN1–SN10, AN1–AN10, SN21–SN100; AN1–AN10 are confirmed to correspond in order to file names SN11–SN20 (confirmed 2026-12-26). Independent header check: EDF internal PatientCode values of files SN11–SN20 are SN1–SN10, matching the numeric suffixes of AN1–AN10. See [`ISLEEPS_METADATA_MAPPING_CONFIRMATION.md`](ISLEEPS_METADATA_MAPPING_CONFIRMATION.md).
+- SN01 had an all-zero SpO₂ channel and was excluded, leaving n=99. Raw-primary AHI median22.18/h (range0–89.31);39/99 severe; two zeros. Legacy summary range0–81.6;37/99 severe.
 - Fixed map: 15–17 channels per subject; official SleepFM preprocessing; 100 EDFs produced 9,504 chunks/570,240 tokens.
 - Zenodo record licence: CC BY 4.0 per source record; retain attribution to the iSLEEPS authors.
 

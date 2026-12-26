@@ -1,3 +1,5 @@
+> **HISTORICAL v1.5 document — superseded by v1.2.0 / manuscript v1.6.** The official summary AHI_1_B is no longer the primary iSLEEPS reference: it failed arithmetic consistency checks in21/100 workbooks. Current primary is raw-annotation-derived AHI. See docs/V1.6_REFERENCE_ADJUDICATION_AND_CALIBRATION.md.
+
 # Post-review sensitivity analyses (v1.5 manuscript)
 
 These analyses were added after strict internal mock review. No model was refitted and no primary label/reference was changed. They test two threats to interpretation: unusual primary-cohort sleep staging and discordance between two iSLEEPS reference-label sources.

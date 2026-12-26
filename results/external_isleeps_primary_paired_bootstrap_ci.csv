@@ -1,0 +1,5 @@
+difference,metric,mean,ci_low,ci_high,p_two_sided_approx
+sleepfm_tokmean_minus_auto_odi_only,spearman,-0.5262064825640225,-0.7499049205776124,-0.3314593086804748,0.0
+sleepfm_tokmean_minus_auto_odi_only,mae,-8.342800894203934,-12.909851152334092,-3.862074101379817,0.0
+sleepfm_tokmean_minus_auto_odi_only,auroc,-0.11627562642640553,-0.2247949138638228,-0.01169010489185931,0.027
+sleepfm_tokmean_minus_auto_odi_only,auprc,-0.13662900133908945,-0.2915222135376983,0.01592874367189343,0.079

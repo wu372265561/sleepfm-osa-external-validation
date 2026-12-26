@@ -1,0 +1,60 @@
+{
+  "analysis": "iSLEEPS source-data reference-label adjudication; no prediction used",
+  "official_metadata_md5": "e336d886014f5e0173dea0228d932f78",
+  "expected_official_metadata_md5": "e336d886014f5e0173dea0228d932f78",
+  "official_metadata_md5_matches_figshare": true,
+  "released_xlsx_files_matching_figshare_md5": 100,
+  "n_subjects": 100,
+  "seed_unused_here": 20261225,
+  "n_boot_unused_here": 2000,
+  "event_names_observed": {
+    "Hypopnea": 12458,
+    "Obstructive Apnea": 1786,
+    "Central Apnea": 862,
+    "Mixed Apnea": 67,
+    "RERA": 235,
+    "Body event": 6,
+    "Obstructive Hypopnea": 4,
+    "Central Hypopnea": 6
+  },
+  "primary_event_names": [
+    "Central Apnea",
+    "Central Hypopnea",
+    "Hypopnea",
+    "Mixed Apnea",
+    "Obstructive Apnea",
+    "Obstructive Hypopnea"
+  ],
+  "excluded_event_names_or_types": [
+    "RERA",
+    "Body event"
+  ],
+  "sleep_stages": [
+    "N1",
+    "N2",
+    "N3",
+    "REM"
+  ],
+  "primary_reference": "flow_ahi_primary = six apnea/hypopnea event types during N1/N2/N3/REM divided by same-workbook Sleep-profile TST",
+  "official_median": 20.75,
+  "raw_primary_median": 22.416967016556338,
+  "official_range": [
+    0.0,
+    81.6
+  ],
+  "raw_primary_range": [
+    0.0,
+    89.3103448275862
+  ],
+  "spearman": 0.6897950634961237,
+  "pearson": 0.7244962400195906,
+  "mae": 6.9989404757515565,
+  "median_absolute_difference": 0.5120401984152547,
+  "abs_difference_gt_2": 33,
+  "abs_difference_gt_5": 26,
+  "abs_difference_gt_20": 15,
+  "severe_discordant_n": 14,
+  "official_severe_n": 38,
+  "raw_primary_severe_n": 40,
+  "official_values_arithmetically_infeasible_n": 21
+}

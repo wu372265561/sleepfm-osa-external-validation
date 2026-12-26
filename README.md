@@ -2,39 +2,41 @@
 
 Public analysis code and aggregate results for the study:
 
-> **Frozen sleep foundation-model embeddings generalise inconsistently for continuous apnoea–hypopnoea index estimation: a multi-cohort validation against automatic ODI3**
+> **Frozen SleepFM token-mean linear probes generalise inconsistently for continuous apnoea–hypopnoea index estimation: a multi-cohort validation against automatic ODI3**
 
-This repository accompanies a manuscript in preparation. It contains the analysis scripts for the primary PSG-Audio development cohort and external validation in iSLEEPS, UCDDB, DREAMS Apnea and PSG-IPA. **No raw participant PSG data, model weights, or patient-level derived tables are redistributed in this repository.**
+This repository accompanies manuscript v1.6 (release v1.2.0). It contains portable analysis scripts for the PSG-Audio development cohort and external evaluation in iSLEEPS, UCDDB, DREAMS Apnea and PSG-IPA. **No raw participant PSG data, model weights, or patient-level derived tables are redistributed in this repository.**
 
 ## Main results at a glance
 
-Primary cohort (PSG-Audio, n=286, repeated 10×5 patient-level CV):
+PSG-Audio (n=286; repeated 10×5 patient-level CV). These are **provisional apparent performance against the unverified UserStaging-derived reference**: independent clinical re-scoring was not possible, so the internal values are not established clinical AHI accuracy.
 
 | Model | Spearman ρ | MAE, events/h | Severe-OSA AUROC |
 |---|---:|---:|---:|
 | SleepFM token mean | 0.766 ± 0.012 | 13.62 ± 0.33 | 0.872 ± 0.019 |
-| Automatic ODI3 | 0.872 ± 0.001 | 8.87 ± 0.03 | 0.951 ± 0.005 |
+| Automatic ODI3 (post-hoc) | 0.872 ± 0.001 | 8.87 ± 0.03 | 0.951 ± 0.005 |
 
-Locked external validation (heads fit once on PSG-Audio and applied unchanged):
+Locked external evaluation (heads fit once on PSG-Audio and applied unchanged; **auto-ODI3 was a post-hoc comparator and all external evaluations were exploratory**):
 
 | Cohort | n | SleepFM ρ | SleepFM MAE | SleepFM AUROC | Auto-ODI3 ρ | Auto-ODI3 MAE | Auto-ODI3 AUROC |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| iSLEEPS | 99 | 0.330 | 15.50 | 0.735 | 0.488 | 28.55 | 0.757 |
+| iSLEEPS (primary raw-annotation reference) | 99 | 0.267 | 16.02 | 0.775 | 0.796 | 24.38 | 0.891 |
 | UCDDB | 25 | 0.459 | 11.85 | 0.662 | 0.833 | 14.56 | 0.963 |
 | DREAMS Apnea (exploratory) | 12 | −0.028 | 26.80 | 0.875 | 0.825 | 12.13 | 0.875 |
 
-- iSLEEPS used the official `AHI_1_B`; SN01 was excluded because its SpO₂ channel was all zero.
-- DREAMS Apnea AHI was derived from expert respiratory-event annotations and R&K hypnogram TST; it is a small exploratory stress test.
-- PSG-IPA (5 respiration-task recordings × 12 scorers) was used only as a descriptive scorer-robustness supplement, not as an independent validation cohort. Within-patient AHI CV was median 0.365; severe-OSA classification was unanimous.
-- Frozen SleepFM embeddings transported inconsistently; binary severe-OSA discrimination did not imply continuous-AHI generalisation. Both models were poorly calibrated out of domain. Neither is ready to replace clinical PSG.
+- **iSLEEPS reference adjudication (v1.2.0):** the released summary `AHI_1_B` was arithmetically incompatible with released raw annotations in21/100 workbooks, so primary AHI was recomputed directly from Flow Events (six apnea/hypopnea types during N1/N2/N3/REM) divided by same-workbook TST. `AHI_1_B` is legacy sensitivity only; v1.1.0 and earlier reported its values. SN01 excluded because SpO₂ was all zero. See [`docs/V1.6_REFERENCE_ADJUDICATION_AND_CALIBRATION.md`](docs/V1.6_REFERENCE_ADJUDICATION_AND_CALIBRATION.md).
+- **Pretraining independence:** published SleepFM pretraining sources were SSC, BioSerenity, MESA and MrOS; the evaluated cohorts are not among them. Local checkpoint SHA256 `ffc9fc10233ebc4d0aae71abce87070db51b8bac6e4b16a5c1b4401a5f73f799`. This is cohort-level verification against the published manifest, not private patient-ID inspection.
+- **PSG-Audio staging remains unverified:** N3 zero in162/286, REM zero in101/286; sensitivity analyses are data-level only and do not replace clinical adjudication. All internal PSG-Audio numbers are therefore provisional.
+- DREAMS AHI was derived from expert annotations/R&K hypnogram TST; n=12 is exploratory. PSG-IPA (5 patients×12 scorers) is descriptive scorer-robustness only.
+- External ranking transported inconsistently. Under adjudicated labels Auto-ODI3 ranked higher on ρ/AUROC in all cohorts, while SleepFM had lower MAE in iSLEEPS/UCDDB. Auto-ODI3 had steep calibration slopes in all three cohorts; small-cohort calibration uncertainty was wide, especially DREAMS. Neither is ready to replace clinical PSG.
 
-Detailed aggregate metrics are in [`results/external_validation_summary.csv`](results/external_validation_summary.csv), primary summaries are in [`results/metrics_summary.csv`](results/metrics_summary.csv), and figures are in [`figures/`](figures/).
+Detailed aggregate metrics: [`results/external_validation_summary.csv`](results/external_validation_summary.csv); primary PSG-Audio summaries: [`results/metrics_summary.csv`](results/metrics_summary.csv); figures: [`figures/`](figures/).
 
-### Post-review sensitivity analyses (v1.5 manuscript)
+### v1.6 / release v1.2.0 additions
 
-- **iSLEEPS reference labels:** official `AHI_1_B` vs Flow-Events-derived sleep-onset/TST AHI across 100 rows: Spearman 0.691, MAE 6.99/h, severe-30 discordance 14/100. Under the same locked predictions (n=99), SleepFM ρ was 0.267 and auto-ODI3 ρ 0.795 using the derived label (official-label values 0.330 and 0.488); paired difference in ρ −0.527 (95% CI −0.741 to −0.322). SleepFM still had lower MAE (16.01 vs 24.39/h). The official label remains primary, but the comparative conclusion depends on label definition.
-- **PSG-Audio staging:** N3 was zero in 162/286 and REM zero in 101/286; median N2 was 83.9% of TST. With the same locked out-of-fold predictions, SleepFM ρ was 0.766 overall, 0.752 in N3=0, and 0.636 in REM=0 (0.824 in REM>0); an events/recording-hour denominator shifted median AHI 58.78→53.76/h but left rank correlations similar. **These data-level analyses do not replace independent clinical re-scoring; primary staging adjudication remains unresolved.**
-- Details, tables and interpretation: [`docs/POST_REVIEW_SENSITIVITY.md`](docs/POST_REVIEW_SENSITIVITY.md); scripts 16–17; aggregate results in `results/staging_sensitivity*` and `results/external_isleeps_label_sensitivity*`.
+- **Source-data iSLEEPS adjudication:** scripts18–19; primary metrics `results/external_isleeps_primary_metrics.csv`, pointwise CI `external_isleeps_primary_bootstrap_ci.csv`, paired differences `external_isleeps_primary_paired_bootstrap_ci.csv`, comparison `external_isleeps_reference_label_comparison.csv`, audit summary `external_isleeps_primary_audit_summary.json`. No prediction was refitted and no row-level predictions are redistributed.
+- **Calibration uncertainty:** script20; `results/external_calibration_uncertainty.csv`, `external_calibration_paired_differences.csv`, `external_calibration_uncertainty.log`. Brier/ECE10/slope pointwise95%CIs use2,000 patient-level resamples, seed20261225.
+- **Staging sensitivity:** scripts16–17 and `results/staging_sensitivity*` remain unchanged; no independent clinical re-scoring was available or claimed.
+- Historical v1.1.0 release remains at tag v1.1.0; its iSLEEPS primary metrics used the legacy summary that v1.2.0 adjudicated as unreliable. Earlier `results/external_isleeps_label_sensitivity*` and `docs/POST_REVIEW_SENSITIVITY.md` are retained as historical audit only.
 
 ## Repository layout
 
@@ -163,6 +165,7 @@ Only the five Resp_events manual-scoring recordings are used (not all 20 databas
 | `01`–`09` | Primary PSG-Audio inventory/labels, HDF5 conversion, SleepFM embeddings, features, ridge/logistic modelling, raw SpO₂ and automatic ODI3, metrics/figures |
 | `11`–`12`, `14`–`15` | Official iSLEEPS 100 labels, HDF5/embedding extraction, locked external validation |
 | `16`–`17` | Post-review sensitivity analyses: iSLEEPS official-vs-derived-label re-evaluation (same locked predictions); PSG-Audio staging/TST-denominator audit |
+| `18`–`20` | Source-data iSLEEPS raw-annotation adjudication; locked-prediction re-evaluation under the adjudicated primary label; bootstrap uncertainty for Brier/ECE/calibration slope |
 | `20`–`23` | UCDDB labels/ODI3, HDF5, embeddings, locked external validation |
 | `30`–`33` | DREAMS Apnea annotation parsing/labels/ODI3, manual EDF reader-based HDF5, embeddings, exploratory validation |
 | `40`–`43` | PSG-IPA per-scorer AHI, raw-PSG conversion, embeddings, descriptive scorer-robustness analysis |

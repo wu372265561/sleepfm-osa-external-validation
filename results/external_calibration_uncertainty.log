@@ -1,0 +1,51 @@
+Point estimates and percentile bootstrap intervals (2,000 patient-level resamples; seed 20261225)
+
+ cohort  n  n_severe             model            metric      point  boot_mean  boot_median    ci_low    ci_high  n_boot_requested  n_boot_valid  n_boot_nonfinite     seed
+iSLEEPS 99        39   sleepfm_tokmean             brier   0.275249   0.274628     0.274338  0.236561   0.313218              2000          2000                 0 20261225
+iSLEEPS 99        39   sleepfm_tokmean             ece10   0.273178   0.298791     0.298295  0.223255   0.377811              2000          2000                 0 20261225
+iSLEEPS 99        39   sleepfm_tokmean calibration_slope   2.110835   2.222321     2.157079  1.230416   3.658455              2000          2000                 0 20261225
+iSLEEPS 99        39     auto_odi_only             brier   0.440523   0.439285     0.440338  0.370749   0.509603              2000          2000                 0 20261225
+iSLEEPS 99        39     auto_odi_only             ece10   0.471358   0.481472     0.482264  0.401104   0.565225              2000          2000                 0 20261225
+iSLEEPS 99        39     auto_odi_only calibration_slope  38.682996  41.463327    39.912055 26.110372  65.254140              2000          2000                 0 20261225
+iSLEEPS 99        39 sleepfm_chunkmean             brier   0.317507   0.316660     0.316412  0.266679   0.363439              2000          2000                 0 20261225
+iSLEEPS 99        39 sleepfm_chunkmean             ece10   0.342375   0.352216     0.351152  0.273874   0.433321              2000          2000                 0 20261225
+iSLEEPS 99        39 sleepfm_chunkmean calibration_slope   2.280588   2.396289     2.334779  1.405363   3.768744              2000          2000                 0 20261225
+iSLEEPS 99        39      sleepfm_resp             brier   0.295425   0.294539     0.293748  0.240297   0.350751              2000          2000                 0 20261225
+iSLEEPS 99        39      sleepfm_resp             ece10   0.330558   0.334493     0.334861  0.253164   0.414815              2000          2000                 0 20261225
+iSLEEPS 99        39      sleepfm_resp calibration_slope   1.031460   1.086843     1.052879  0.630798   1.698977              2000          2000                 0 20261225
+  UCDDB 25         8   sleepfm_tokmean             brier   0.416098   0.415855     0.417435  0.312726   0.518432              2000          2000                 0 20261225
+  UCDDB 25         8   sleepfm_tokmean             ece10   0.487778   0.517977     0.521575  0.380012   0.647424              2000          2000                 0 20261225
+  UCDDB 25         8   sleepfm_tokmean calibration_slope   1.231133   1.820057     1.426892 -0.999643   8.347417              2000          1999                 1 20261225
+  UCDDB 25         8     auto_odi_only             brier   0.485479   0.486051     0.486592  0.371274   0.597604              2000          2000                 0 20261225
+  UCDDB 25         8     auto_odi_only             ece10   0.581128   0.603461     0.614648  0.479372   0.721762              2000          2000                 0 20261225
+  UCDDB 25         8     auto_odi_only calibration_slope 104.361786 254.091315   110.768373 52.701492 694.970112              2000          1999                 1 20261225
+  UCDDB 25         8 sleepfm_chunkmean             brier   0.380954   0.380565     0.380729  0.286094   0.473342              2000          2000                 0 20261225
+  UCDDB 25         8 sleepfm_chunkmean             ece10   0.422351   0.498295     0.499721  0.374981   0.617221              2000          2000                 0 20261225
+  UCDDB 25         8 sleepfm_chunkmean calibration_slope   1.217998   1.727643     1.395840 -0.737726   5.775996              2000          1999                 1 20261225
+  UCDDB 25         8      sleepfm_resp             brier   0.421445   0.420379     0.422397  0.297868   0.540868              2000          2000                 0 20261225
+  UCDDB 25         8      sleepfm_resp             ece10   0.476610   0.511063     0.515941  0.368821   0.645823              2000          2000                 0 20261225
+  UCDDB 25         8      sleepfm_resp calibration_slope   0.561221   0.911942     0.654625 -0.277463   3.278422              2000          1999                 1 20261225
+ DREAMS 12         8   sleepfm_tokmean             brier   0.207148   0.207963     0.205234  0.070277   0.354200              2000          2000                 0 20261225
+ DREAMS 12         8   sleepfm_tokmean             ece10   0.341418   0.336031     0.333820  0.170497   0.506610              2000          2000                 0 20261225
+ DREAMS 12         8   sleepfm_tokmean calibration_slope   2.242028  16.628995     2.632367  0.712173  98.902892              2000          1992                 8 20261225
+ DREAMS 12         8     auto_odi_only             brier   0.246600   0.247247     0.246661  0.078293   0.418092              2000          2000                 0 20261225
+ DREAMS 12         8     auto_odi_only             ece10   0.376325   0.372899     0.375301  0.202161   0.549323              2000          2000                 0 20261225
+ DREAMS 12         8     auto_odi_only calibration_slope  26.072845  80.010779    30.857305 13.612813 520.072007              2000          1992                 8 20261225
+ DREAMS 12         8 sleepfm_chunkmean             brier   0.239123   0.240000     0.238014  0.068844   0.419764              2000          2000                 0 20261225
+ DREAMS 12         8 sleepfm_chunkmean             ece10   0.332201   0.328771     0.324889  0.135098   0.526970              2000          2000                 0 20261225
+ DREAMS 12         8 sleepfm_chunkmean calibration_slope   2.656638  18.861377     3.042751  0.951122 112.273858              2000          1992                 8 20261225
+ DREAMS 12         8      sleepfm_resp             brier   0.287360   0.288614     0.287083  0.079665   0.514325              2000          2000                 0 20261225
+ DREAMS 12         8      sleepfm_resp             ece10   0.311201   0.328306     0.322976  0.106790   0.558988              2000          2000                 0 20261225
+ DREAMS 12         8      sleepfm_resp calibration_slope   0.628555   2.172966     0.702179  0.031725  23.147616              2000          1992                 8 20261225
+
+Paired differences
+ cohort                          difference            metric      median      ci_low    ci_high  n_valid_pairs  n_boot
+iSLEEPS sleepfm_tokmean_minus_auto_odi_only             brier   -0.164767   -0.207249  -0.124324           2000    2000
+iSLEEPS sleepfm_tokmean_minus_auto_odi_only             ece10   -0.185018   -0.234901  -0.124253           2000    2000
+iSLEEPS sleepfm_tokmean_minus_auto_odi_only calibration_slope  -37.685622  -62.789555 -24.015705           2000    2000
+  UCDDB sleepfm_tokmean_minus_auto_odi_only             brier   -0.069671   -0.112375  -0.030090           2000    2000
+  UCDDB sleepfm_tokmean_minus_auto_odi_only             ece10   -0.086719   -0.149137  -0.017035           2000    2000
+  UCDDB sleepfm_tokmean_minus_auto_odi_only calibration_slope -109.983607 -692.565875 -52.563280           1999    2000
+ DREAMS sleepfm_tokmean_minus_auto_odi_only             brier   -0.037934   -0.089831   0.002416           2000    2000
+ DREAMS sleepfm_tokmean_minus_auto_odi_only             ece10   -0.039892   -0.088998   0.030311           2000    2000
+ DREAMS sleepfm_tokmean_minus_auto_odi_only calibration_slope  -27.054918 -453.710951  70.662091           1992    2000

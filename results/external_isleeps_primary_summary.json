@@ -1,0 +1,190 @@
+{
+  "primary_label": "flow_ahi_primary (raw annotations; see script18)",
+  "n": 99,
+  "n_severe": 39,
+  "ahi_median": 22.17659137577002,
+  "n_ahi_zero": 2,
+  "n_boot_requested": 2000,
+  "n_boot_valid": 2000,
+  "seed": 20261225,
+  "point_metrics_primary_models": [
+    {
+      "task": "reg",
+      "model": "sleepfm_tokmean",
+      "metric": "spearman",
+      "point": 0.26714141707740924
+    },
+    {
+      "task": "reg",
+      "model": "sleepfm_tokmean",
+      "metric": "mae_ahi",
+      "point": 16.016718607688098
+    },
+    {
+      "task": "reg",
+      "model": "sleepfm_tokmean",
+      "metric": "rmse_ahi",
+      "point": 20.090240636536116
+    },
+    {
+      "task": "reg",
+      "model": "sleepfm_tokmean",
+      "metric": "pearson_log",
+      "point": 0.32546814919292316
+    },
+    {
+      "task": "reg",
+      "model": "sleepfm_tokmean",
+      "metric": "r2_log",
+      "point": 0.09860129181569954
+    },
+    {
+      "task": "reg",
+      "model": "sleepfm_tokmean",
+      "metric": "calibration_slope_reg",
+      "point": 0.8011532018270054
+    },
+    {
+      "task": "cls",
+      "model": "sleepfm_tokmean",
+      "metric": "auroc",
+      "point": 0.7752136752136752
+    },
+    {
+      "task": "cls",
+      "model": "sleepfm_tokmean",
+      "metric": "auprc",
+      "point": 0.6930106403487274
+    },
+    {
+      "task": "cls",
+      "model": "sleepfm_tokmean",
+      "metric": "brier",
+      "point": 0.2752486627176321
+    },
+    {
+      "task": "cls",
+      "model": "sleepfm_tokmean",
+      "metric": "ece10",
+      "point": 0.2731777637105479
+    },
+    {
+      "task": "cls",
+      "model": "sleepfm_tokmean",
+      "metric": "sens_at_spec90",
+      "point": 0.48717948717948717
+    },
+    {
+      "task": "cls",
+      "model": "sleepfm_tokmean",
+      "metric": "calibration_slope",
+      "point": 2.1108353564489177
+    },
+    {
+      "task": "reg",
+      "model": "auto_odi_only",
+      "metric": "spearman",
+      "point": 0.7955553219253055
+    },
+    {
+      "task": "reg",
+      "model": "auto_odi_only",
+      "metric": "mae_ahi",
+      "point": 24.379197945138955
+    },
+    {
+      "task": "reg",
+      "model": "auto_odi_only",
+      "metric": "rmse_ahi",
+      "point": 29.6888600253019
+    },
+    {
+      "task": "reg",
+      "model": "auto_odi_only",
+      "metric": "pearson_log",
+      "point": 0.8505326246261126
+    },
+    {
+      "task": "reg",
+      "model": "auto_odi_only",
+      "metric": "r2_log",
+      "point": 0.027983488486148844
+    },
+    {
+      "task": "reg",
+      "model": "auto_odi_only",
+      "metric": "calibration_slope_reg",
+      "point": 1.614517098884598
+    },
+    {
+      "task": "cls",
+      "model": "auto_odi_only",
+      "metric": "auroc",
+      "point": 0.891025641025641
+    },
+    {
+      "task": "cls",
+      "model": "auto_odi_only",
+      "metric": "auprc",
+      "point": 0.8319758185410138
+    },
+    {
+      "task": "cls",
+      "model": "auto_odi_only",
+      "metric": "brier",
+      "point": 0.44052338628628784
+    },
+    {
+      "task": "cls",
+      "model": "auto_odi_only",
+      "metric": "ece10",
+      "point": 0.4713581180115138
+    },
+    {
+      "task": "cls",
+      "model": "auto_odi_only",
+      "metric": "sens_at_spec90",
+      "point": 0.7435897435897436
+    },
+    {
+      "task": "cls",
+      "model": "auto_odi_only",
+      "metric": "calibration_slope",
+      "point": 38.68299637753229
+    }
+  ],
+  "paired_differences": [
+    {
+      "difference": "sleepfm_tokmean_minus_auto_odi_only",
+      "metric": "spearman",
+      "mean": -0.5262064825640225,
+      "ci_low": -0.7499049205776124,
+      "ci_high": -0.3314593086804748,
+      "p_two_sided_approx": 0.0
+    },
+    {
+      "difference": "sleepfm_tokmean_minus_auto_odi_only",
+      "metric": "mae",
+      "mean": -8.342800894203934,
+      "ci_low": -12.909851152334092,
+      "ci_high": -3.862074101379817,
+      "p_two_sided_approx": 0.0
+    },
+    {
+      "difference": "sleepfm_tokmean_minus_auto_odi_only",
+      "metric": "auroc",
+      "mean": -0.11627562642640553,
+      "ci_low": -0.2247949138638228,
+      "ci_high": -0.01169010489185931,
+      "p_two_sided_approx": 0.027
+    },
+    {
+      "difference": "sleepfm_tokmean_minus_auto_odi_only",
+      "metric": "auprc",
+      "mean": -0.13662900133908945,
+      "ci_low": -0.2915222135376983,
+      "ci_high": 0.01592874367189343,
+      "p_two_sided_approx": 0.079
+    }
+  ]
+}

@@ -59,7 +59,7 @@ The repo's public `results/` contains only aggregate summary files from the repo
 ## Reported run notes
 
 - Primary primary-cohort outputs: PSG-Audio n=286, 16,470 chunks / 988,200 tokens; 10 repeats×stratified 5-fold nested CV; primary fixed heads ridge alpha=100, logistic C=0.001.
-- iSLEEPS n=99 evaluable after SN01 exclusion; 100 EDFs processed (9,504 chunks/570,240 tokens); official AHI from `subject_description.xlsx`.
+- iSLEEPS n=99 evaluable after SN01 exclusion; 100 EDFs processed (9,504 chunks/570,240 tokens); primary AHI adjudicated from raw Flow Events/Sleep-profile TST; released summary AHI_1_B retained as legacy sensitivity only.
 - UCDDB n=25; 12–14 channels; 2,068 chunks/124,080 tokens.
 - DREAMS n=12; fixed 17 channels; 1,244 chunks/74,640 tokens; 200-Hz source, derived R&K-TST AHI. Do not use n=12 to tune a model.
 - PSG-IPA respiration subset: five 13-channel raw PSGs; 412 chunks/24,720 tokens; 12 scorers repeated per patient.
@@ -85,5 +85,8 @@ The repo's public `results/` contains only aggregate summary files from the repo
 
 ## Post-review sensitivity analyses
 
-- `scripts/16_isleeps_label_sensitivity.py`: uses locked iSLEEPS predictions and official/various Flow-Events-derived labels; no refit. Writes `external/isleeps_2026/results_official100/external_isleeps_label_sensitivity_*`.
+- Historical `scripts/16_isleeps_label_sensitivity.py`: v1.5 audit using legacy official summary vs Flow-Events-derived labels. Retained for audit only; official summary is no longer primary.
+- `scripts/18_isleeps_raw_annotation_adjudication.py`: reads all100 released iSLEEPS workbooks + pristine metadata, checks MD5, adjudicates raw Flow Events/TST primary label. Needs `ISLEEPS_ROOT` raw-data folder.
+- `scripts/19_isleeps_reconciled_external_validation.py`: re-evaluates the same locked predictions under the adjudicated raw label; writes aggregate reconciled metrics/bootstrap CIs.
+- `scripts/20_external_calibration_uncertainty.py`: bootstrap pointwise CIs for external Brier/ECE10/calibration slope across iSLEEPS/UCDDB/DREAMS on locked predictions.
 - `scripts/17_primary_staging_sensitivity.py`: uses primary out-of-fold predictions and labels to describe staging anomalies, stage-defined subgroups and an events/recording-hour alternative denominator; no refit. Writes `results/staging_sensitivity_summary.csv` and `.json`.
